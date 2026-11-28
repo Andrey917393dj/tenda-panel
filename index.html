@@ -158,6 +158,19 @@
     <div class="msg" id="targetMsg"></div>
   </div>
 
+  <div class="card hidden" id="trollCard">
+    <h2>Троллинг и блокировки (новый роутер)</h2>
+    <div class="muted" style="margin-bottom:12px">
+      Правила уходят в router.json — роутер забирает их раз в минуту.
+    </div>
+    <div id="trollList"><div class="muted">загрузка…</div></div>
+    <div class="row" style="margin-top:12px">
+      <input id="trollMac" type="text" placeholder="MAC устройства, например 3E:7E:D7:87:8D:73" autocomplete="off">
+      <button onclick="trollAdd()">Добавить</button>
+    </div>
+    <div class="msg" id="trollMsg"></div>
+  </div>
+
   <div class="card hidden" id="toolsCard">
     <h2>Инструменты</h2>
     <div class="chips">
@@ -281,7 +294,8 @@ async function connect(){
     cfg = await readConfig();
     ready = true;
     $('loginCard').classList.add('hidden');
-    ['devicesCard','blockedCard','targetsCard','toolsCard','foot'].forEach(id => $(id).classList.remove('hidden'));
+    ['devicesCard','blockedCard','targetsCard','trollCard','toolsCard','foot'].forEach(id => $(id).classList.remove('hidden'));
+    loadTroll();
     $('mode').textContent = LOCAL ? 'локальная панель' : 'GitHub: ' + repoName();
     render();
     pollStatus();
@@ -490,6 +504,64 @@ async function loadHealth(){
     $('healthBox').classList.remove('hidden');
     $('healthBox').textContent = res.text || res.error || '';
   } catch (e) { msg('toolsMsg', e.message, false); }
+}
+
+/* ---------- троллинг через router.json ---------- */
+let trollDevices = [];
+
+async function loadTroll(){
+  try {
+    const d = await localGet('/api/router-rules');
+    trollDevices = d.devices || [];
+    renderTroll();
+  } catch (e) { msg('trollMsg', e.message, false); }
+}
+
+function renderTroll(){
+  $('trollList').innerHTML = trollDevices.length ? trollDevices.map((d, i) => {
+    const m = String(d.mac || '').toUpperCase();
+    const mode = d.mode || 'normal';
+    const extra = mode === 'ping' ? ' · ' + (d.delay_ms || 400) + ' мс / ' + (d.loss_pct || 0) + '%'
+                : mode === 'throttle' ? ' · ' + (d.down_kbit || 256) + ' кбит'
+                : '';
+    return '<div class="dev"><div><div class="nm">' + esc(d.note || m) + '</div>' +
+      '<div class="mc">' + esc(m) + ' · <b>' + esc(mode) + '</b>' + esc(extra) + '</div></div>' +
+      '<div class="btns">' +
+      '<button class="bad" data-i="' + i + '" data-m="block" onclick="setMode(this.dataset.i,this.dataset.m)">Блок</button>' +
+      '<button class="ghost" data-i="' + i + '" data-m="ping" onclick="setMode(this.dataset.i,this.dataset.m)">Пинг</button>' +
+      '<button class="ghost" data-i="' + i + '" data-m="throttle" onclick="setMode(this.dataset.i,this.dataset.m)">256к</button>' +
+      '<button class="ok" data-i="' + i + '" data-m="normal" onclick="setMode(this.dataset.i,this.dataset.m)">Норма</button>' +
+      '<button class="bad" data-i="' + i + '" onclick="trollDel(this.dataset.i)">×</button>' +
+      '</div></div>';
+  }).join('') : '<div class="muted">правил нет</div>';
+}
+
+async function saveTroll(){
+  const res = await localPost('/api/router-rules', { devices: trollDevices, domains: [] });
+  msg('trollMsg', res.message || (res.ok ? 'готово' : 'нет'), res.ok);
+  return res.ok;
+}
+
+async function setMode(i, mode){
+  const d = trollDevices[parseInt(i, 10)];
+  if (!d) return;
+  d.mode = mode;
+  if (mode === 'ping') { d.delay_ms = d.delay_ms || 400; d.loss_pct = d.loss_pct || 5; }
+  if (mode === 'throttle') { d.down_kbit = d.down_kbit || 256; }
+  if (await saveTroll()) renderTroll();
+}
+
+async function trollDel(i){
+  trollDevices.splice(parseInt(i, 10), 1);
+  if (await saveTroll()) renderTroll();
+}
+
+async function trollAdd(){
+  const mac = ($('trollMac').value || '').trim().toUpperCase();
+  if (!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(mac)) return msg('trollMsg', 'MAC в виде 3E:7E:D7:87:8D:73', false);
+  if (trollDevices.some(d => String(d.mac).toUpperCase() === mac)) return msg('trollMsg', 'такой MAC уже есть', false);
+  trollDevices.push({ mac: mac, mode: 'block', note: '' });
+  if (await saveTroll()) { $('trollMac').value = ''; renderTroll(); }
 }
 
 function localGet(path){
