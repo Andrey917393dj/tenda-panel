@@ -1,33 +1,33 @@
 {
-  "updated": "2026-11-28T20:05:00",
+  "updated": "2026-11-28T20:15:00",
   "devices": [
     {
       "mac": "3E:7E:D7:87:8D:73",
       "mode": "block",
-      "note": "POCO"
+      "note": "POCO-X3-Pro"
     },
     {
       "mac": "6E:9A:37:DE:A1:E5",
       "mode": "block",
-      "note": "POCO"
+      "note": "POCO-X3-Pro"
     },
     {
       "mac": "8C:D9:D6:33:F5:3C",
       "mode": "block",
-      "note": "POCO"
+      "note": "POCO-X3-Pro"
     },
     {
       "mac": "60:18:95:58:FD:B8",
-      "mode": "block",
-      "note": "DELL — тест смены режима"
+      "mode": "ping",
+      "delay_ms": 400,
+      "loss_pct": 5,
+      "note": "DELL-Vostro-Sh"
     },
     {
       "mac": "74:56:3C:E8:22:DB",
       "mode": "normal",
-      "note": "JLQH6PC"
+      "note": "DESKTOP-JLQH6PC"
     }
   ],
-  "domains": [
-    "example.com"
-  ]
+  "domains": []
 }
