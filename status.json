@@ -1,6 +1,11 @@
 {
- "time": "2026-11-28T16:53:24",
+ "time": "2026-11-28T17:03:03",
  "online": [
+  {
+   "name": "Unknown",
+   "mac": "42:ba:1a:6c:0f:03",
+   "ip": "192.168.0.100"
+  },
   {
    "name": "A12-koristuvaca-Igroman",
    "mac": "ba:f9:79:0b:dc:6e",
@@ -60,5 +65,5 @@
  "pause_left": 0,
  "schedule": {},
  "auto_block_new": false,
- "config_source": "github"
+ "config_source": "local"
 }
