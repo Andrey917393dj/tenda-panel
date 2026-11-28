@@ -1,5 +1,5 @@
 {
- "time": "2026-11-28T16:25:11",
+ "time": "2026-11-28T16:26:34",
  "online": [
   {
    "name": "Unknown",
@@ -65,5 +65,5 @@
  "pause_left": 0,
  "schedule": {},
  "auto_block_new": false,
- "config_source": "github"
+ "config_source": "local"
 }
