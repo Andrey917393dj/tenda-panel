@@ -1,6 +1,12 @@
 {
-  "updated": "2026-11-29T20:51:52",
+  "updated": "2026-11-29T20:51:58",
   "devices": [
+    {
+      "mac": "42:BA:1A:6C:0F:03",
+      "mode": "ping",
+      "delay_ms": 400,
+      "loss_pct": 5
+    },
     {
       "mac": "60:18:95:58:FD:B8",
       "mode": "block",
