@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T20:30:19",
+  "updated": "2026-11-29T20:50:28",
   "devices": [
     {
       "mac": "60:18:95:58:FD:B8",
@@ -27,14 +27,9 @@
       "note": "POCO резерв"
     },
     {
-      "mac": "42:BA:1A:6C:0F:03",
-      "mode": "block",
-      "note": "телефон 2"
-    },
-    {
       "mac": "C8:9F:0C:C8:42:F5",
       "mode": "block",
-      "note": "телефон 3"
+      "note": "Motorola"
     },
     {
       "mac": "CE:BC:69:0C:DA:B7",
