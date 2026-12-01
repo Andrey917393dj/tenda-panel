@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T16:07:50",
+  "updated": "2026-12-01T16:17:56",
   "devices": [
     {
       "mac": "74:56:3C:E8:22:DB",
@@ -20,16 +20,6 @@
       "mac": "8C:D9:D6:33:F5:3C",
       "mode": "block",
       "note": "POCO резерв"
-    },
-    {
-      "mac": "C8:9F:0C:C8:42:F5",
-      "mode": "block",
-      "note": "Motorola"
-    },
-    {
-      "mac": "CE:BC:69:0C:DA:B7",
-      "mode": "block",
-      "note": "телефон 4"
     }
   ],
   "domains": []
