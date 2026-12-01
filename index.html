@@ -164,12 +164,12 @@
       <span class="pill" id="routerPill"><span class="dot"></span><span id="routerState">—</span></span>
     </div>
     <div class="chips">
-      <div class="chip" onclick="loadTroll()">Обновить список</div>
-      <div class="chip" onclick="applyNow()">Применить сейчас</div>
+      <div class="chip" onclick="loadTroll()">Обновить</div>
+      <div class="chip" onclick="applyNow()">Применить</div>
       <div class="chip" onclick="showToken()">Токен GitHub</div>
     </div>
     <div id="tokenBox" class="hidden" style="margin:10px 0">
-      <input id="ghToken" type="password" placeholder="новый токен GitHub (Contents: read+write)" autocomplete="off">
+      <input id="ghToken" type="password" placeholder="токен GitHub (Contents: read+write)" autocomplete="off">
       <div class="row" style="margin-top:8px">
         <button onclick="saveToken()">Сохранить токен</button>
       </div>
@@ -517,6 +517,32 @@ async function loadHealth(){
 let liveDevices = [];
 
 async function loadTroll(){
+  // GitHub-режим: устройства берём из router.json в репозитории (правила и подписи).
+  // Локальный режим: живой список с роутера по SSH.
+  if (!LOCAL) {
+    try {
+      const r = await fetch(rawUrl('router.json'), { cache: 'no-store' });
+      if (!r.ok) throw new Error('router.json: ' + r.status);
+      const data = await r.json();
+      liveDevices = (data.devices || []).map(d => ({
+        mac: String(d.mac).toUpperCase(),
+        name: d.note || d.mac,
+        ip: '',
+        via: '',
+        mode: d.mode || 'normal',
+        blocked: (d.mode || '') === 'block',
+        fromRules: true
+      }));
+      $('routerState').textContent = 'правила из GitHub';
+      $('routerPill').className = 'pill on';
+      renderTroll();
+    } catch (e) {
+      $('routerState').textContent = 'нет данных';
+      $('routerPill').className = 'pill off';
+      msg('trollMsg', e.message, false);
+    }
+    return;
+  }
   try {
     const d = await localGet('/api/router/devices');
     const alive = !!d.alive;
@@ -526,6 +552,32 @@ async function loadTroll(){
     renderTroll();
     if (d.error) msg('trollMsg', d.error, false);
   } catch (e) { msg('trollMsg', e.message, false); }
+}
+
+/* запись правил в GitHub из браузера (для телефона) */
+async function saveRulesToGitHub(devices){
+  const tok = localStorage.getItem(LS_TOKEN) || '';
+  const repo = localStorage.getItem(LS_REPO) || repoName();
+  if (!tok || !repo) throw new Error('нужен токен GitHub — нажми «Токен GitHub»');
+  const text = JSON.stringify({
+    updated: new Date().toISOString().slice(0, 19),
+    devices: devices,
+    domains: []
+  }, null, 2);
+  const url = 'https://api.github.com/repos/' + repo + '/contents/router.json';
+  let sha;
+  const cur = await fetch(url, { headers: { Authorization: 'Bearer ' + tok } });
+  if (cur.ok) sha = (await cur.json()).sha;
+  const body = { message: 'router: правка с телефона',
+                 content: btoa(unescape(encodeURIComponent(text))) };
+  if (sha) body.sha = sha;
+  const r = await fetch(url, {
+    method: 'PUT',
+    headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('GitHub отказ: ' + r.status);
+  return true;
 }
 
 function modeLabel(mode, d){
