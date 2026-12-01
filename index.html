@@ -625,6 +625,20 @@ async function setMode(mac, mode){
   if (!d) return;
   d.mode = mode;
   renderTroll();
+  if (!LOCAL) {
+    try {
+      const devs = liveDevices.map(x => {
+        const rec = { mac: String(x.mac).toUpperCase(), mode: x.mode || 'normal' };
+        if (x.name && x.name !== x.mac) rec.note = x.name;
+        if (rec.mode === 'ping') { rec.delay_ms = 400; rec.loss_pct = 5; }
+        if (rec.mode === 'throttle') { rec.down_kbit = 256; }
+        return rec;
+      });
+      await saveRulesToGitHub(devs);
+      msg('trollMsg', 'записано в GitHub — роутер применит за минуту', true);
+    } catch (e) { msg('trollMsg', e.message, false); }
+    return;
+  }
   const res = await localPost('/api/router/apply', { devices: buildRules(), domains: [] });
   msg('trollMsg', res.message || (res.ok ? 'применено' : 'нет'), res.ok);
   setTimeout(loadTroll, 2500);
@@ -638,12 +652,20 @@ function showToken(){
 async function saveToken(){
   const t = ($('ghToken').value || '').trim();
   if (!t) return msg('trollMsg', 'вставь токен', false);
+  if (!LOCAL) {
+    localStorage.setItem(LS_TOKEN, t);
+    $('ghToken').value = '';
+    $('tokenBox').classList.add('hidden');
+    msg('trollMsg', 'токен сохранён в браузере', true);
+    return;
+  }
   const res = await localPost('/api/github-token', { token: t });
   msg('trollMsg', res.message || (res.ok ? 'токен сохранён' : 'не принят'), res.ok);
   if (res.ok) { $('ghToken').value = ''; $('tokenBox').classList.add('hidden'); }
 }
 
 async function applyNow(){
+  if (!LOCAL) return loadTroll();
   msg('trollMsg', 'применяю…', true);
   const res = await localPost('/api/router/apply', { devices: buildRules(), domains: [] });
   msg('trollMsg', res.message || (res.ok ? 'применено' : 'нет'), res.ok);
