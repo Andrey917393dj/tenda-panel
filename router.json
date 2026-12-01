@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T15:46:52",
+  "updated": "2026-12-01T15:48:46",
   "devices": [
     {
       "mac": "60:18:95:58:FD:B8",
@@ -8,10 +8,8 @@
     },
     {
       "mac": "74:56:3C:E8:22:DB",
-      "mode": "ping",
-      "note": "DESKTOP-JLQH6PC",
-      "delay_ms": 400,
-      "loss_pct": 5
+      "mode": "block",
+      "note": "DESKTOP-JLQH6PC"
     },
     {
       "mac": "3E:7E:D7:87:8D:73",
