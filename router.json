@@ -1,25 +1,20 @@
 {
-  "updated": "2026-12-01T16:17:56",
+  "updated": "2026-12-01T16:22:54",
   "devices": [
-    {
-      "mac": "74:56:3C:E8:22:DB",
-      "mode": "block",
-      "note": "DESKTOP-JLQH6PC"
-    },
-    {
-      "mac": "3E:7E:D7:87:8D:73",
-      "mode": "block",
-      "note": "POCO 2.4"
-    },
     {
       "mac": "6E:9A:37:DE:A1:E5",
       "mode": "block",
       "note": "POCO 5G"
     },
     {
-      "mac": "8C:D9:D6:33:F5:3C",
+      "mac": "74:56:3C:E8:22:DB",
       "mode": "block",
-      "note": "POCO резерв"
+      "note": "DESKTOP-JLQH6PC"
+    },
+    {
+      "mac": "C8:9F:0C:C8:42:F5",
+      "mode": "block",
+      "note": "Motorola"
     }
   ],
   "domains": []
