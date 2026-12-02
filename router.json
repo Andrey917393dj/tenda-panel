@@ -1,15 +1,10 @@
 {
-  "updated": "2026-12-02T01:25:34",
+  "updated": "2026-12-02T15:41:37",
   "devices": [
     {
       "mac": "60:18:95:58:FD:B8",
       "mode": "block",
       "note": "DELL-Vostro-Sh"
-    },
-    {
-      "mac": "74:56:3C:E8:22:DB",
-      "mode": "block",
-      "note": "DESKTOP-JLQH6PC"
     },
     {
       "mac": "3E:7E:D7:87:8D:73",
