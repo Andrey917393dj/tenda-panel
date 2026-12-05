@@ -1,5 +1,5 @@
 {
- "time": "2026-12-05T18:55:43",
+ "time": "2026-12-05T18:56:47",
  "online": [
   {
    "name": "DESKTOP-EB4A5NI",
@@ -62,5 +62,5 @@
  "pause_left": 0,
  "schedule": {},
  "auto_block_new": false,
- "config_source": "local"
+ "config_source": "github"
 }
