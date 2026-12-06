@@ -38,6 +38,13 @@
       "macs": [
         "CE:BC:69:0C:DA:B7"
       ]
+    },
+    {
+      "name": "DESKTOP-5E53Q2I",
+      "note": "новый ПК по кабелю",
+      "macs": [
+        "40:8D:5C:88:9F:9F"
+      ]
     }
   ],
   "own_macs": [
@@ -47,7 +54,7 @@
     "42:BA:1A:6C:0F:03"
   ],
   "panel_password": "P0c0Ban234",
-  "updated": "2026-12-05T00:46:19",
+  "updated": "2026-12-06T15:03:21",
   "updated_by": "local-panel",
   "pause_until": 0
 }
