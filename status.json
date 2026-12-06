@@ -1,5 +1,5 @@
 {
- "time": "2026-12-06T21:45:53",
+ "time": "2026-12-06T21:46:55",
  "online": [
   {
    "name": "DESKTOP-5E53Q2I",
@@ -18,6 +18,10 @@
   }
  ],
  "blocked": [
+  {
+   "name": "DESKTOP-EB4A5NI",
+   "mac": "dc:f5:05:62:cb:45"
+  },
   {
    "name": "Unknown",
    "mac": "12:7d:cd:0b:95:f0"
@@ -66,7 +70,8 @@
   "74:56:3C:E8:22:DB",
   "8C:D9:D6:33:F5:3C",
   "C8:9F:0C:C8:42:F5",
-  "CE:BC:69:0C:DA:B7"
+  "CE:BC:69:0C:DA:B7",
+  "DC:F5:05:62:CB:45"
  ],
  "blocked_online_now": 0,
  "parental_entries": 0,
