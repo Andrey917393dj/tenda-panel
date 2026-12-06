@@ -1,5 +1,5 @@
 {
- "time": "2026-12-06T15:06:39",
+ "time": "2026-12-06T15:07:40",
  "online": [
   {
    "name": "A12-koristuvaca-Igroman",
@@ -64,7 +64,7 @@
   "C8:9F:0C:C8:42:F5",
   "CE:BC:69:0C:DA:B7"
  ],
- "blocked_online_now": 1,
+ "blocked_online_now": 0,
  "parental_entries": 0,
  "verified": true,
  "missing_macs": [],
