@@ -1,5 +1,5 @@
 {
- "time": "2026-12-06T16:52:35",
+ "time": "2026-12-06T16:53:42",
  "online": [
   {
    "name": "A12-koristuvaca-Igroman",
@@ -73,5 +73,5 @@
  "pause_left": 0,
  "schedule": {},
  "auto_block_new": false,
- "config_source": "github"
+ "config_source": "local"
 }
