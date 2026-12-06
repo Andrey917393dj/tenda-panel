@@ -43,18 +43,20 @@
   "own_macs": [
     "BA:F9:79:0B:DC:6E",
     "B0:0C:D1:F1:F8:8F",
-    "40:8D:5C:88:9F:9F",
-    "DC:F5:05:62:CB:45"
+    "DC:F5:05:62:CB:45",
+    "12:7D:CD:0B:95:F0",
+    "40:8D:5C:88:9F:9F"
   ],
   "panel_password": "P0c0Ban234",
-  "updated": "2026-12-07T00:40:00",
+  "updated": "2026-12-07T00:47:11",
   "updated_by": "local-panel",
   "pause_until": 0,
   "whitelist_mode": true,
   "whitelist": [
     "BA:F9:79:0B:DC:6E",
     "B0:0C:D1:F1:F8:8F",
-    "40:8D:5C:88:9F:9F",
-    "DC:F5:05:62:CB:45"
+    "DC:F5:05:62:CB:45",
+    "12:7D:CD:0B:95:F0",
+    "40:8D:5C:88:9F:9F"
   ]
 }
