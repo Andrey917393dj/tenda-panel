@@ -1,5 +1,5 @@
 {
- "time": "2026-12-06T19:54:56",
+ "time": "2026-12-06T19:56:00",
  "online": [
   {
    "name": "DESKTOP-5E53Q2I",
@@ -19,7 +19,7 @@
  ],
  "blocked": [
   {
-   "name": "",
+   "name": "Unknown",
    "mac": "12:7d:cd:0b:95:f0"
   },
   {
