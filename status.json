@@ -1,5 +1,5 @@
 {
- "time": "2026-12-27T00:52:35",
+ "time": "2026-12-27T00:54:35",
  "error": "вход в панель не удался",
  "online": [],
  "blocked": [],
@@ -11,5 +11,5 @@
   "телефон-4"
  ],
  "known_macs": [],
- "config_source": "github"
+ "config_source": "local"
 }
